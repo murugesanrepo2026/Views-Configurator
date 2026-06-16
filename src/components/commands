@@ -1,0 +1,99 @@
+1. CONFIG COMMANDS (Sensor Settings)
+
+🔹 SET CONFIG
+
+Frontend sends:
+
+
+$CONFIG,S1,<sensitivity>,<range>,<mult>!\r\n
+
+$CONFIG,S2,<sensitivity>,<range>,<mult>!\r\n
+
+
+🔹 EXPECTED RESPONSE (Device → UI)
+
+Must include:
+
+
+S1,Sensitivity:<val>,Capacity:<val>,Multiplication:<val>
+
+or
+
+
+S2,Sensitivity:<val>,Capacity:<val>,Multiplication:<val>
+
+
+
+
+GET CONFIG
+
+$GETCONFIG,S1!\r\n
+
+$GETCONFIG,S2!\r\n
+
+
+🔹 RESPONSE (same format as above)
+
+S1,Sensitivity:10,Capacity:100,Multiplication:2
+
+
+
+2. ZERO CALIBRATION
+
+🔹 SET ZERO
+
+$ZERO,S1!\r\n
+
+$ZERO,S2!\r\n
+
+🔹 RESPONSE
+
+S1 Zero set
+
+or
+
+
+S2 Zero set
+
+
+3. CALIBRATION VALUE
+
+🔹 SET CALIBRATION
+
+$CAL,S1,<value>!\r\n
+
+$CAL,S2,<value>!\r\n
+
+🔹 RESPONSE
+
+Calibration vale sent
+
+⚠️ Note: You have a typo in UI:
+
+JavaScript
+
+
+
+
+
+5. SETPOINT CONFIG (YOU ASKED)
+
+You want new commands:
+
+🔹 SET SETPOINT CONFIG
+
+$SETPOINT,<label>,<unit>,<low>,<high>!\r\n
+
+Example:
+
+$SETPOINT,Temperature,°C,10,50!\r\n
+
+
+🔹 GET SETPOINT CONFIG
+
+$GETPOINT!\r\n
+
+
+🔹 RESPONSE FROM DEVICE
+
+SETPOINT,Label:Temperature,Unit:°C,Low:10,High:50

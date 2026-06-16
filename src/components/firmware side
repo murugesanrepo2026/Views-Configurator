@@ -1,0 +1,154 @@
+Tell me your board (important)
+
+Before coding, identify:
+
+👉 Which one are you using?
+
+Arduino (UNO / Nano / Mega)
+ESP32
+STM32 (CubeIDE / HAL)
+Other?
+
+👉 I’ll still give you all 3 common versions below 👇
+
+✅ 1. ARDUINO (UNO / Nano / Mega)
+----------------------------------
+
+🔧 Replace with:
+
+
+void setup() {
+  Serial.begin(115200);
+}
+
+void loop() {
+  float value = analogRead(A0);  // or your sensor function
+
+  Serial.print("RX Data: ");
+  Serial.println(value);
+
+  delay(10); // 🔥 100 samples/sec
+}
+
+
+✅ 2. ESP32
+-------------
+
+void setup() {
+  Serial.begin(115200);
+}
+
+void loop() {
+  float value = analogRead(34); // your GPIO
+
+  Serial.print("RX Data: ");
+  Serial.println(value);
+
+  delay(10); // 100Hz
+}
+
+
+✅ 3. STM32 (HAL / CubeIDE)
+-------------------------------
+
+🔧 Inside while(1) in main.c
+
+
+while (1)
+{
+    float value = read_sensor();  // your function
+
+    char buffer[50];
+    sprintf(buffer, "RX Data: %.2f\r\n", value);
+
+    HAL_UART_Transmit(&huart2, (uint8_t*)buffer, strlen(buffer), 100);
+
+    HAL_Delay(10); // 🔥 100 Hz
+}
+
+
+⚠️ VERY IMPORTANT
+
+❌ REMOVE OLD LOGIC
+
+
+If your code has:
+
+if (received == "READ") {
+   send data
+}
+
+👉 ❌ DELETE IT
+
+
+✅ FINAL BEHAVIOR
+
+
+Device should:
+
+✔ Start sending immediately after power ON
+✔ No command required
+✔ Continuous stream
+
+🧪 TEST STEP (MANDATORY)
+
+After uploading code:
+
+Run:
+screen /dev/ttyUSB0 115200
+✅ Expected output:
+RX Data: 32.11
+RX Data: 32.15
+RX Data: 32.10
+RX Data: 32.12
+...
+
+👉 Fast scrolling = SUCCESS
+
+🚀 THEN your React app will:
+
+✔ Automatically receive data
+✔ No polling needed
+✔ Show 100 records/sec
+
+⚠️ If NOT working
+
+Check:
+
+1. Baud rate same?
+Firmware → 115200
+React → 115200
+2. Delay too high?
+Must be 10 ms
+3. USB connected?
+💡 PRO TIP (better version)
+
+Avoid delay blocking:
+
+unsigned long lastTime = 0;
+
+void loop() {
+  if (millis() - lastTime >= 10) {
+    lastTime = millis();
+
+    float value = read_sensor();
+    Serial.println(value);
+  }
+}
+🟢 FINAL SIMPLE ANSWER
+
+👉 You must:
+
+Open firmware project (Arduino IDE / CubeIDE)
+Replace loop with continuous send
+Upload to board
+Test with screen
+Then run React
+👍 Next step
+
+If you send me:
+
+👉 your current firmware code
+👉 your board name
+
+I will modify your exact code (not generic) to 100Hz 🔥
